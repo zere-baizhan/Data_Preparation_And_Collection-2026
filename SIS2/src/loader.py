@@ -1,16 +1,5 @@
 """
 Stage 5 - Storage in SQLite3 (idempotent).
-
-* Table `earthquakes` has event_id as PRIMARY KEY (no duplicates possible).
-* Rows are written with an UPSERT:
-      INSERT ... ON CONFLICT(event_id) DO UPDATE ... WHERE excluded.updated_time > earthquakes.updated_time
-  -> a new event is inserted, a newer USGS revision replaces the old one,
-     the same row loaded again changes nothing.
-* Every execution is logged in `load_runs` with a checksum of the whole
-  table, so two runs on the same data can be compared.
-
-Run on its own:              python -m src.loader
-Idempotency demonstration:   python -m src.loader --twice
 """
 import argparse
 import hashlib

@@ -1,7 +1,7 @@
 id,mag,magType,type,status,depth,latitude,event_time,_is_test_record,validation_errors
-uw714132811,2.57,md,explosion,reviewed,-0.31,48.0923333333333,2026-10-30 21:29:49.540000+00:00,False,R4 event type is not 'earthquake' [type=explosion]
 us6000u1j7,3.8,ms_vx,landslide,reviewed,0.0,28.532,2026-10-10 22:38:58+00:00,False,R4 event type is not 'earthquake' [type=landslide]
-TEST_001,12.3,mb,earthquake,reviewed,10.0,95.0,2026-10-01 00:28:22.215000+00:00,True,"R2 magnitude outside [2.5, 10] [mag=12.3] | R5 latitude outside [-90, 90] [latitude=95.0]"
-TEST_002,4.6,richter,earthquake,pending,10.0,19.2307,2026-10-01 00:28:22.215000+00:00,True,R3 status must be reviewed/automatic [status=pending] | R3 tsunami flag must be 0 or 1 [tsunami=2.0] | R3 unknown magnitude type [magType=richter]
-TEST_003,4.6,mb,earthquake,reviewed,950.0,19.2307,2030-01-01 00:00:00+00:00,True,"R5 depth outside [-10, 800] km [depth=950.0] | R6 event_time after collection window [event_time=2030-01-01 00:00:00+00:00] | R7 updated_time earlier than event_time [row-level check]"
-,,mb,quarry blast,reviewed,10.0,19.2307,2026-10-01 00:28:22.215000+00:00,True,R1 id has invalid characters [id=] | R1 id must have >= 4 characters [id=] | R2 mag is required (null / not a number) [mag=nan] | R4 event type is not 'earthquake' [type=quarry blast]
+uw714132811,2.57,md,explosion,reviewed,-0.31,48.0923333333333,2026-10-30 21:29:49.540000+00:00,False,R4 event type is not 'earthquake' [type=explosion]
+TEST_001,12.3,mb,earthquake,reviewed,10.0,95.0,2026-10-01 00:41:02.788000+00:00,True,"R2 magnitude outside [2.5, 10] [mag=12.3] | R5 latitude outside [-90, 90] [latitude=95.0]"
+TEST_002,4.5,richter,earthquake,pending,10.0,-36.2543,2026-10-01 00:41:02.788000+00:00,True,R3 status must be reviewed/automatic [status=pending] | R3 tsunami flag must be 0 or 1 [tsunami=2.0] | R3 unknown magnitude type [magType=richter]
+TEST_003,4.5,mb,earthquake,reviewed,950.0,-36.2543,2030-01-01 00:00:00+00:00,True,"R5 depth outside [-10, 800] km [depth=950.0] | R6 event_time after collection window [event_time=2030-01-01 00:00:00+00:00] | R7 updated_time earlier than event_time [row-level check]"
+,,mb,quarry blast,reviewed,10.0,-36.2543,2026-10-01 00:41:02.788000+00:00,True,R1 id has invalid characters [id=] | R1 id must have >= 4 characters [id=] | R2 mag is required (null / not a number) [mag=nan] | R4 event type is not 'earthquake' [type=quarry blast]

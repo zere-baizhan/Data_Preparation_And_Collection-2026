@@ -1,18 +1,5 @@
 """
 Stage 6 - Exploratory data analysis and visualisation.
-
-Reads the FINAL SQLite table (so the analysis proves what was stored),
-prints descriptive / categorical / grouped statistics, and saves figures
-to figures/ plus a JSON summary to data/analysis_summary.json.
-
-Research questions
-  Q1  How are magnitudes distributed, and does the catalogue follow the
-      Gutenberg-Richter law (many small, few large earthquakes)?
-  Q2  How does magnitude relate to focal depth?
-  Q3  When did activity peak during October 2026 and what caused the peaks?
-  Q4  Which regions were the most seismically active?
-
-Run on its own:  python -m src.analysis
 """
 import json
 import sqlite3

@@ -1,10 +1,5 @@
 """
 Stage 7 - Pipeline verification and data-quality report.
-
-Compares the record counts of every stage (from data/pipeline_stats.json),
-explains the differences and runs final consistency checks on output.db.
-
-Run on its own:  python -m src.verify
 """
 import sqlite3
 

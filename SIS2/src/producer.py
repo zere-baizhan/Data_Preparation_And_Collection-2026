@@ -1,13 +1,5 @@
 """
 Stage 2a - Kafka Producer.
-
-Reads the preserved raw API records, makes sure the topic exists, and
-publishes every record as a JSON message (key = USGS event id, so the
-same event always lands on the same partition). After the data, one
-END_OF_STREAM control message is sent to *every* partition so the
-consumer knows when the finite stream is finished.
-
-Run on its own:  python -m src.producer
 """
 import json
 import sys

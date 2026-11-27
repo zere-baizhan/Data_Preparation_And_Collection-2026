@@ -3,11 +3,11 @@
     "records": 2625,
     "window": "2026-10-01..2026-11-01",
     "min_magnitude": 2.5,
-    "recorded_at": "2026-11-27T04:41:10+00:00"
+    "recorded_at": "2026-11-27T05:39:02+00:00"
   },
   "produce": {
     "topic": "usgs_earthquakes",
-    "run_id": "45a7b130",
+    "run_id": "cff7b8d2",
     "attempted": 2625,
     "published": 2625,
     "failed": 0,
@@ -16,7 +16,7 @@
       "1": 877,
       "2": 902
     },
-    "recorded_at": "2026-11-27T04:41:11+00:00"
+    "recorded_at": "2026-11-27T05:39:02+00:00"
   },
   "consume": {
     "topic": "usgs_earthquakes",
@@ -24,9 +24,9 @@
     "malformed": 0,
     "stop_reason": "END_OF_STREAM received on all partitions",
     "run_ids": [
-      "45a7b130"
+      "cff7b8d2"
     ],
-    "recorded_at": "2026-11-27T04:41:14+00:00"
+    "recorded_at": "2026-11-27T05:39:06+00:00"
   },
   "validate": {
     "received": 2625,
@@ -37,8 +37,8 @@
     "invalid_real": 2,
     "invalid_test": 4,
     "real_invalid_ids": [
-      "uw714132811",
-      "us6000u1j7"
+      "us6000u1j7",
+      "uw714132811"
     ],
     "violations_by_rule": {
       "R4": 3,
@@ -49,7 +49,7 @@
       "R7": 1,
       "R1": 1
     },
-    "recorded_at": "2026-11-27T04:41:14+00:00"
+    "recorded_at": "2026-11-27T05:39:06+00:00"
   },
   "clean": {
     "input_rows": 2623,
@@ -80,7 +80,7 @@
       35,
       3
     ],
-    "recorded_at": "2026-11-27T04:41:15+00:00"
+    "recorded_at": "2026-11-27T05:39:06+00:00"
   },
   "load": {
     "db": "output.db",
@@ -94,7 +94,7 @@
         "rows_updated": 0,
         "rows_unchanged": 0,
         "rows_in_table": 2623,
-        "table_checksum": "134765e1ffef1182255dba0dfb1370d3"
+        "table_checksum": "7e133fe5eb141ef104983e7d0d4b8e3b"
       },
       {
         "rows_in_file": 2623,
@@ -102,11 +102,11 @@
         "rows_updated": 0,
         "rows_unchanged": 2623,
         "rows_in_table": 2623,
-        "table_checksum": "134765e1ffef1182255dba0dfb1370d3"
+        "table_checksum": "7e133fe5eb141ef104983e7d0d4b8e3b"
       }
     ],
     "idempotent": true,
-    "recorded_at": "2026-11-27T04:41:15+00:00"
+    "recorded_at": "2026-11-27T05:39:06+00:00"
   },
   "analyze": {
     "rows_analysed": 2623,
@@ -117,7 +117,7 @@
       "fig4_top_regions.png",
       "fig5_epicentre_map.png"
     ],
-    "recorded_at": "2026-11-27T04:41:15+00:00"
+    "recorded_at": "2026-11-27T05:39:07+00:00"
   },
   "verify": {
     "counts": {
@@ -143,6 +143,6 @@
       "last load inserted 0 rows & same checksum (idempotent)": true
     },
     "all_passed": true,
-    "recorded_at": "2026-11-27T04:41:15+00:00"
+    "recorded_at": "2026-11-27T05:39:07+00:00"
   }
 }

@@ -1,8 +1,6 @@
 """
 Central configuration for the SIS2 earthquake pipeline.
 
-Every value can be overridden with an environment variable, so nothing
-personal or machine-specific is hard-coded. See `.env.example`.
 """
 import os
 from pathlib import Path

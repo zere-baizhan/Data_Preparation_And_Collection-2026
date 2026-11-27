@@ -1,24 +1,6 @@
 """
 Stage 4 - Cleaning and transformation with pandas and NumPy.
 
-Input : data/validated_records.csv (only Pandera-valid, non-test rows)
-Output: data/processed_earthquakes.csv  (ready for SQLite)
-        data/summary_*.csv               (groupby / reshaping results)
-
-Steps (and why):
-  1. drop Kafka/technical columns     - not part of the event data
-  2. missing values                   - alert/felt are null when "none"; quality
-                                        metrics need a value for analysis
-  3. duplicates                       - Kafka is at-least-once and APIs can
-                                        repeat events across pages
-  4. data types                       - datetimes, ints, booleans, categories
-  5. text normalisation               - consistent region names for grouping
-  6. NumPy feature engineering        - energy, depth class, distance, z-score
-  7. filtering (multiple conditions)  - strong shallow reviewed events
-  8. groupby + aggregation            - region / depth-class statistics
-  9. reshaping (pivot_table + melt)   - weekday x magnitude-class table
-
-Run on its own:  python -m src.cleaner
 """
 import re
 

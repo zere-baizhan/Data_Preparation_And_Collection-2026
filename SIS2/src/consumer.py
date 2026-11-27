@@ -1,20 +1,5 @@
 """
 Stage 2b - Kafka Consumer.
-
-Subscribes to the topic as part of a consumer group, deserializes every
-JSON message back into a dict and writes the received records to
-data/consumed_messages.jsonl.
-
-Termination condition (finite stream):
-  * stop when an END_OF_STREAM control message has been received from
-    every partition of the topic, OR
-  * stop after KAFKA_CONSUMER_IDLE_TIMEOUT_MS without new messages
-    (safety net, e.g. if the producer crashed before sending the markers).
-
-Offsets are committed, so a second run of the consumer only reads
-messages produced after the previous run.
-
-Run on its own:  python -m src.consumer
 """
 import json
 import sys

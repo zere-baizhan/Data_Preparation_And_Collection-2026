@@ -1,20 +1,5 @@
 """
 Stage 3 - Data validation with Pandera (before cleaning/transformation).
-
-Input : records received by the Kafka consumer (data/consumed_messages.jsonl)
-Output: data/validated_records.csv  - rows that passed every rule
-        data/invalid_records.csv    - quarantined rows + the rules they broke
-
-Handling strategy for invalid data: QUARANTINE. Invalid rows are removed
-from the main flow and stored with their error descriptions for review;
-they are never silently fixed or loaded into the database.
-
-Validation testing: four deliberately invalid TEST records (id prefix
-"TEST_", flag _is_test_record=True) are appended so we can prove the
-schema catches each kind of error. They are always excluded from the
-final dataset.
-
-Run on its own:  python -m src.validator
 """
 from collections import defaultdict
 
