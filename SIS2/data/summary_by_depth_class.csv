@@ -1,0 +1,4 @@
+depth_class,events,mean_mag,median_mag,std_mag,max_mag
+deep,109,4.431,4.3,0.423,6.5
+intermediate,445,3.944,4.2,0.797,6.9
+shallow,2069,3.931,4.3,0.927,7.7

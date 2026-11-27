@@ -1,0 +1,156 @@
+{
+  "descriptive": {
+    "rows": 2623,
+    "columns": 32,
+    "magnitude_mean": 3.954,
+    "magnitude_median": 4.3,
+    "magnitude_std": 0.896,
+    "depth_median_km": 10.0,
+    "depth_mean_km": 57.4,
+    "corr_mag_sig": 0.965,
+    "corr_mag_depth": 0.103,
+    "skew_depth": 3.566,
+    "categorical": {
+      "mag_type": {
+        "distinct": 7,
+        "mode": "mb",
+        "mode_share_pct": 58.9,
+        "counts": {
+          "mb": 1544,
+          "ml": 793,
+          "mww": 132,
+          "md": 121,
+          "mwr": 27,
+          "mb_lg": 4,
+          "mw": 2
+        }
+      },
+      "depth_class": {
+        "distinct": 3,
+        "mode": "shallow",
+        "mode_share_pct": 78.9,
+        "counts": {
+          "shallow": 2069,
+          "intermediate": 445,
+          "deep": 109
+        }
+      },
+      "mag_class": {
+        "distinct": 5,
+        "mode": "light",
+        "mode_share_pct": 55.9,
+        "counts": {
+          "light": 1465,
+          "minor": 934,
+          "moderate": 202,
+          "strong": 20,
+          "major": 2
+        }
+      },
+      "network": {
+        "distinct": 11,
+        "mode": "us",
+        "mode_share_pct": 76.0,
+        "counts": {
+          "us": 1994,
+          "ak": 351,
+          "pr": 95,
+          "tx": 63,
+          "nc": 40,
+          "hv": 25,
+          "ci": 23,
+          "nn": 16,
+          "uu": 10,
+          "uw": 5,
+          "ok": 1
+        }
+      },
+      "alert": {
+        "distinct": 4,
+        "mode": "none",
+        "mode_share_pct": 96.9,
+        "counts": {
+          "none": 2542,
+          "green": 74,
+          "yellow": 5,
+          "orange": 2
+        }
+      },
+      "status": {
+        "distinct": 2,
+        "mode": "reviewed",
+        "mode_share_pct": 99.3,
+        "counts": {
+          "reviewed": 2604,
+          "automatic": 19
+        }
+      },
+      "hemisphere": {
+        "distinct": 2,
+        "mode": "north",
+        "mode_share_pct": 68.2,
+        "counts": {
+          "north": 1788,
+          "south": 835
+        }
+      }
+    }
+  },
+  "grouped": {
+    "by_source": {
+      "Global network (us)": {
+        "events": 1994,
+        "mean_mag": 4.3,
+        "median_mag": 4.4,
+        "mean_depth": 65.45
+      },
+      "Regional US networks": {
+        "events": 629,
+        "mean_mag": 2.85,
+        "median_mag": 2.72,
+        "mean_depth": 31.73
+      }
+    },
+    "by_magtype": {
+      "mb": 1544,
+      "ml": 793,
+      "mww": 132,
+      "md": 121,
+      "mwr": 27,
+      "mb_lg": 4,
+      "mw": 2
+    }
+  },
+  "fig1_magnitude": {
+    "b_value": 1.213,
+    "completeness_mag": 4.5,
+    "n_ge_mc": 928,
+    "regional_median": 2.72,
+    "us_median": 4.4
+  },
+  "fig2_depth": {
+    "depth_class_share_pct": {
+      "shallow": 78.9,
+      "intermediate": 17.0,
+      "deep": 4.2
+    }
+  },
+  "fig3_daily": {
+    "daily_mean": 84.6,
+    "daily_max": 158,
+    "peak_day": "2026-10-24",
+    "daily_min": 58,
+    "panama_events": 163,
+    "panama_events_after_mainshock": 162
+  },
+  "fig4_regions": {
+    "top12_share_pct": 69.3,
+    "top_regions": {
+      "Alaska": 655,
+      "Vanuatu": 294,
+      "Panama": 163,
+      "Indonesia": 144,
+      "Russia": 99
+    }
+  }
+}

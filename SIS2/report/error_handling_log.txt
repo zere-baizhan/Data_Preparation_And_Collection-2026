@@ -1,0 +1,31 @@
+$ KAFKA_BOOTSTRAP_SERVERS=localhost:9999 python main.py --stage produce
+ERROR: Kafka broker not reachable at localhost:9999. Start it first (README, step 3).
+exit code: 1
+
+$ KAFKA_BOOTSTRAP_SERVERS=localhost:9999 python -m src.producer
+[producer] ERROR: no Kafka broker at localhost:9999. Start Kafka first (see README).
+exit code: 1
+
+$ python -m src.consumer   (second run, offsets already committed, no new messages)
+[consumer] subscribed to 'usgs_earthquakes' (partitions: [0, 1, 2])
+[consumer] consumed OK: 0 | malformed: 0 | stop: idle timeout
+[consumer] no new messages (offsets already committed) - previous output kept
+
+$ kafka-topics --describe --topic usgs_earthquakes
+Topic: usgs_earthquakes	TopicId: OZEtziM2QxqhLtfrRMrPpw	PartitionCount: 3	ReplicationFactor: 1	Configs: min.insync.replicas=1,segment.bytes=1073741824,retention.ms=604800000
+	Topic: usgs_earthquakes	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: usgs_earthquakes	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: usgs_earthquakes	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+$ kafka-consumer-groups --describe --group sis2-earthquake-consumer
+
+Consumer group 'sis2-earthquake-consumer' has no active members.
+
+GROUP                    TOPIC            PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+sis2-earthquake-consumer usgs_earthquakes 0          847             847             0               -               -               -
+sis2-earthquake-consumer usgs_earthquakes 1          878             878             0               -               -               -
+sis2-earthquake-consumer usgs_earthquakes 2          903             903             0               -               -               -
+
+$ kafka-console-consumer (first message on partition 0)
+ci41341279	{"id": "ci41341279", "mag": 3.08, "magType": "ml", "place": "20 km ESE of Anza, CA", "time": 1790812919630, "updated": 1792544214040, "longitude": -116.463333333333, "latitude": 33.5023333333333, "depth": 5.13, "felt": 8, "cdi": 4.1, "mmi": null, "alert": null, "status": "reviewed", "tsunami": 0, "sig": 149, "net": "ci", "nst": 115, "dmin": 0.1163, "rms": 0.17, "gap": 21, "type": "earthquake", "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41341279", "_run_id": "45a7b130", "_produced_at": "2026-11-27T04:41:11.030860+00:00"}
+Processed a total of 1 messages

@@ -1,0 +1,148 @@
+{
+  "collect": {
+    "records": 2625,
+    "window": "2026-10-01..2026-11-01",
+    "min_magnitude": 2.5,
+    "recorded_at": "2026-11-27T04:41:10+00:00"
+  },
+  "produce": {
+    "topic": "usgs_earthquakes",
+    "run_id": "45a7b130",
+    "attempted": 2625,
+    "published": 2625,
+    "failed": 0,
+    "per_partition": {
+      "0": 846,
+      "1": 877,
+      "2": 902
+    },
+    "recorded_at": "2026-11-27T04:41:11+00:00"
+  },
+  "consume": {
+    "topic": "usgs_earthquakes",
+    "consumed": 2625,
+    "malformed": 0,
+    "stop_reason": "END_OF_STREAM received on all partitions",
+    "run_ids": [
+      "45a7b130"
+    ],
+    "recorded_at": "2026-11-27T04:41:14+00:00"
+  },
+  "validate": {
+    "received": 2625,
+    "test_records_injected": 4,
+    "checked": 2629,
+    "valid": 2623,
+    "invalid_total": 6,
+    "invalid_real": 2,
+    "invalid_test": 4,
+    "real_invalid_ids": [
+      "uw714132811",
+      "us6000u1j7"
+    ],
+    "violations_by_rule": {
+      "R4": 3,
+      "R2": 2,
+      "R5": 2,
+      "R3": 1,
+      "R6": 1,
+      "R7": 1,
+      "R1": 1
+    },
+    "recorded_at": "2026-11-27T04:41:14+00:00"
+  },
+  "clean": {
+    "input_rows": 2623,
+    "missing_before": {
+      "place": 1,
+      "felt": 2317,
+      "alert": 2542
+    },
+    "missing_after": {},
+    "duplicate_ids": 0,
+    "duplicate_physical_events": 0,
+    "rows_after_dedup": 2623,
+    "distinct_regions": 113,
+    "output_rows": 2623,
+    "filter_strong_shallow_reviewed": 198,
+    "top_regions": {
+      "Alaska": 655,
+      "Vanuatu": 294,
+      "Panama": 163,
+      "Indonesia": 144,
+      "Russia": 99
+    },
+    "pivot_shape": [
+      7,
+      5
+    ],
+    "melt_shape": [
+      35,
+      3
+    ],
+    "recorded_at": "2026-11-27T04:41:15+00:00"
+  },
+  "load": {
+    "db": "output.db",
+    "processed": 2623,
+    "stored": 2623,
+    "duplicate_ids_in_db": 0,
+    "runs": [
+      {
+        "rows_in_file": 2623,
+        "rows_inserted": 2623,
+        "rows_updated": 0,
+        "rows_unchanged": 0,
+        "rows_in_table": 2623,
+        "table_checksum": "134765e1ffef1182255dba0dfb1370d3"
+      },
+      {
+        "rows_in_file": 2623,
+        "rows_inserted": 0,
+        "rows_updated": 0,
+        "rows_unchanged": 2623,
+        "rows_in_table": 2623,
+        "table_checksum": "134765e1ffef1182255dba0dfb1370d3"
+      }
+    ],
+    "idempotent": true,
+    "recorded_at": "2026-11-27T04:41:15+00:00"
+  },
+  "analyze": {
+    "rows_analysed": 2623,
+    "figures": [
+      "fig1_magnitude_distribution.png",
+      "fig2_depth_vs_magnitude.png",
+      "fig3_daily_event_counts.png",
+      "fig4_top_regions.png",
+      "fig5_epicentre_map.png"
+    ],
+    "recorded_at": "2026-11-27T04:41:15+00:00"
+  },
+  "verify": {
+    "counts": {
+      "1. Collected from USGS API": 2625,
+      "2. Published to Kafka": 2625,
+      "3. Consumed from Kafka": 2625,
+      "4a. Checked by Pandera (+ test rows)": 2629,
+      "4b. Valid records": 2623,
+      "4c. Invalid records (quarantined)": 6,
+      "5. After cleaning": 2623,
+      "6. Stored in SQLite": 2623
+    },
+    "checks": {
+      "published == collected": true,
+      "consumed == published": true,
+      "all test records detected as invalid": true,
+      "valid + real invalid == consumed": true,
+      "stored == cleaned": true,
+      "DB ids == processed ids": true,
+      "DB ids == raw ids - invalid ids": true,
+      "no duplicate ids in DB": true,
+      "no test records in DB": true,
+      "last load inserted 0 rows & same checksum (idempotent)": true
+    },
+    "all_passed": true,
+    "recorded_at": "2026-11-27T04:41:15+00:00"
+  }
+}

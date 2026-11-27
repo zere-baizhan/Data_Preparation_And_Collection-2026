@@ -1,0 +1,266 @@
+
+======================================================================
+  STAGE 1  API data collection (USGS)
+======================================================================
+[api] USGS query 2026-10-01 .. 2026-11-01, M >= 2.5
+[api] API reports 2625 matching events
+  [api] page offset=1     -> 500 events
+  [api] page offset=501   -> 500 events
+  [api] page offset=1001  -> 500 events
+  [api] page offset=1501  -> 500 events
+  [api] page offset=2001  -> 500 events
+  [api] page offset=2501  -> 125 events
+[api] collected 2625 records -> raw_data.csv, raw_api_response.json
+
+======================================================================
+  STAGE 2a Kafka producer
+======================================================================
+[producer] created topic 'usgs_earthquakes' (3 partitions, RF=1)
+[producer] run 45a7b130: sending 2625 records to 'usgs_earthquakes'
+[producer] published OK: 2625 | failed: 0 | per partition: {0: 846, 1: 877, 2: 902}
+
+======================================================================
+  STAGE 2b Kafka consumer
+======================================================================
+[consumer] subscribed to 'usgs_earthquakes' (partitions: [0, 1, 2])
+[consumer] ... 250 messages consumed
+[consumer] ... 500 messages consumed
+[consumer] ... 750 messages consumed
+[consumer] ... 1000 messages consumed
+[consumer] ... 1250 messages consumed
+[consumer] ... 1500 messages consumed
+[consumer] ... 1750 messages consumed
+[consumer] ... 2000 messages consumed
+[consumer] ... 2250 messages consumed
+[consumer] ... 2500 messages consumed
+[consumer] consumed OK: 2625 | malformed: 0 | stop: END_OF_STREAM received on all partitions
+
+======================================================================
+  STAGE 3  Pandera validation
+======================================================================
+[validator] 2625 received records + 4 injected TEST records
+[validator] valid: 2623 | invalid: 6 (real: 2, test: 4/4 detected)
+   - [REAL] id='uw714132811': R4 event type is not 'earthquake' [type=explosion]
+   - [REAL] id='us6000u1j7': R4 event type is not 'earthquake' [type=landslide]
+   - [TEST] id='TEST_001': R2 magnitude outside [2.5, 10] [mag=12.3] | R5 latitude outside [-90, 90] [latitude=95.0]
+   - [TEST] id='TEST_002': R3 status must be reviewed/automatic [status=pending] | R3 tsunami flag must be 0 or 1 [tsunami=2.0] | R3 unknown magnitude type [magType=richter]
+   - [TEST] id='TEST_003': R5 depth outside [-10, 800] km [depth=950.0] | R6 event_time after collection window [event_time=2030-01-01 00:00:00+00:00] | R7 updated_time earlier than event_time [row-level check]
+   - [TEST] id='': R1 id has invalid characters [id=] | R1 id must have >= 4 characters [id=] | R2 mag is required (null / not a number) [mag=nan] | R4 event type is not 'earthquake' [type=quarry blast]
+
+======================================================================
+  STAGE 4  Cleaning & transformation
+======================================================================
+[cleaner] filter M>=5 & depth<70 & reviewed: 198 events
+[cleaner] groupby depth_class:
+               events  mean_mag  median_mag  std_mag  max_mag
+depth_class                                                 
+deep             109     4.431         4.3    0.423      6.5
+intermediate     445     3.944         4.2    0.797      6.9
+shallow         2069     3.931         4.3    0.927      7.7
+[cleaner] top regions:
+            events  mean_mag  max_mag  mean_depth_km  total_energy_j
+region                                                             
+Alaska        655      2.91      5.6          40.67    3.989688e+13
+Vanuatu       294      4.68      6.8          16.79    2.296824e+15
+Panama        163      4.67      7.7          10.06    2.323426e+16
+Indonesia     144      4.50      5.7          50.26    1.434050e+14
+Russia         99      4.56      6.9          41.61    1.525070e+15
+Japan          99      4.53      6.5         115.44    5.464880e+14
+Fiji           70      4.40      5.9         538.71    7.846874e+13
+China          65      4.60      7.0          10.08    2.089904e+15
+[cleaner] pivot weekday x mag_class:
+ mag_class  minor  light  moderate  strong  major
+weekday                                         
+Monday       128    175        23       2      0
+Tuesday      139    179        26       4      0
+Wednesday    137    182        25       1      0
+Thursday     144    193        31       3      1
+Friday       152    260        36       2      1
+Saturday     119    298        39       4      0
+Sunday       115    178        22       4      0
+[cleaner] 2623 rows in -> 2623 rows out (duplicate ids: 0, duplicate physical events: 0)
+[cleaner] missing before: {'place': 1, 'felt': 2317, 'alert': 2542}
+[cleaner] missing after : {}
+
+======================================================================
+  STAGE 5  SQLite load (executed twice = idempotency test)
+======================================================================
+[main] removed old output.db for a clean run
+[loader] load #1: {'rows_in_file': 2623, 'rows_inserted': 2623, 'rows_updated': 0, 'rows_unchanged': 0, 'rows_in_table': 2623, 'table_checksum': '134765e1ffef1182255dba0dfb1370d3'}
+[loader] load #2: {'rows_in_file': 2623, 'rows_inserted': 0, 'rows_updated': 0, 'rows_unchanged': 2623, 'rows_in_table': 2623, 'table_checksum': '134765e1ffef1182255dba0dfb1370d3'}
+[loader] idempotency check -> same row count: True, same checksum: True, rows inserted on repeat: 0
+
+[sql] total_rows
+ total_rows
+       2623
+
+[sql] duplicate_event_ids (must return no rows)
+(no rows)
+
+[sql] null_required_fields (must be 0)
+ null_required_values
+                    0
+
+[sql] date_range_and_magnitude_range
+                first_event                  last_event  min_mag  max_mag  avg_mag
+2026-10-01T00:01:59.630000Z 2026-10-31T23:57:55.250000Z      2.5      7.7    3.954
+
+[sql] test_records_in_db (must be 0)
+ test_records
+            0
+
+[sql] non_earthquake_events_in_db (must be 0)
+ non_earthquakes
+               0
+
+[sql] events_by_depth_class
+ depth_class  events  avg_mag  avg_depth_km
+     shallow    2069     3.93          18.0
+intermediate     445     3.94         126.7
+        deep     109     4.43         522.0
+
+[sql] top_10_regions
+          region  events  avg_mag  max_mag
+          Alaska     655     2.91      5.6
+         Vanuatu     294     4.68      6.8
+          Panama     163     4.67      7.7
+       Indonesia     144     4.50      5.7
+           Japan      99     4.53      6.5
+          Russia      99     4.56      6.9
+            Fiji      70     4.40      5.9
+           China      65     4.60      7.0
+Papua New Guinea      63     4.61      6.2
+     Philippines      62     4.56      5.8
+
+[sql] strongest_5_events
+  event_id                  event_time  magnitude  depth_km                                place  alert  tsunami
+us6000u18k 2026-10-09T17:56:05.537000Z        7.7      10.0 10 km WSW of Pitaloza Arriba, Panama orange        0
+us6000u43g 2026-10-22T14:33:40.289000Z        7.0      18.0           189 km ENE of Nagqu, China orange        0
+us6000u2mq 2026-10-16T03:35:32.092000Z        6.9     135.0      72 km NE of Ozernovskiy, Russia  green        0
+us6000u214 2026-10-13T12:23:07.141000Z        6.8      10.0           central Mid-Atlantic Ridge  green        1
+us6000u4j2 2026-10-24T02:31:28.880000Z        6.8      16.0      203 km NW of Port-Olry, Vanuatu  green        1
+
+[sql] load_history
+ run_number                 loaded_at  rows_in_file  rows_inserted  rows_updated  rows_unchanged  rows_in_table                   table_checksum
+          1 2026-11-27T04:41:15+00:00          2623           2623             0               0           2623 134765e1ffef1182255dba0dfb1370d3
+          2 2026-11-27T04:41:15+00:00          2623              0             0            2623           2623 134765e1ffef1182255dba0dfb1370d3
+
+[loader] processed records: 2623 | stored records: 2623 | duplicate ids in DB: 0
+
+======================================================================
+  STAGE 6  Exploratory data analysis
+======================================================================
+[eda] shape: 2623 rows x 32 columns
+[eda] dtypes:
+ object                 14
+float64                11
+int64                   5
+datetime64[ns, UTC]     1
+datetime64[ns]          1
+[eda] descriptive statistics:
+                           count     mean      std     min      25%      50%       75%       max
+magnitude                2623.0     3.95     0.90    2.50     3.00     4.30      4.60      7.70
+depth_km                 2623.0    57.36   108.81   -3.19    10.00    10.00     55.01    651.23
+significance             2623.0   254.40   112.54   96.00   138.00   284.00    326.00   1790.00
+station_count            2623.0    44.53    39.04    3.00    19.00    32.00     55.00    363.00
+azimuthal_gap            2623.0   133.75    68.36   12.00    81.00   126.00    180.50    347.00
+rms                      2623.0     0.66     0.27    0.05     0.49     0.66      0.84      1.80
+distance_from_almaty_km  2623.0  9188.78  3471.81  323.90  7179.30  7908.60  11685.50  19395.70
+[eda] shape statistics:
+                          skewness  kurtosis      iqr
+magnitude                  -0.214    -0.786     1.60
+depth_km                    3.566    13.159    45.01
+significance                1.288    13.743   188.00
+station_count               2.466     9.060    36.00
+azimuthal_gap               0.490    -0.484    99.50
+rms                         0.115    -0.193     0.35
+distance_from_almaty_km     0.001    -0.271  4506.20
+[eda] mag_type: {'mb': 1544, 'ml': 793, 'mww': 132, 'md': 121, 'mwr': 27, 'mb_lg': 4, 'mw': 2}
+[eda] depth_class: {'shallow': 2069, 'intermediate': 445, 'deep': 109}
+[eda] mag_class: {'light': 1465, 'minor': 934, 'moderate': 202, 'strong': 20, 'major': 2}
+[eda] network: {'us': 1994, 'ak': 351, 'pr': 95, 'tx': 63, 'nc': 40, 'hv': 25, 'ci': 23, 'nn': 16, 'uu': 10, 'uw': 5, 'ok': 1}
+[eda] alert: {'none': 2542, 'green': 74, 'yellow': 5, 'orange': 2}
+[eda] status: {'reviewed': 2604, 'automatic': 19}
+[eda] hemisphere: {'north': 1788, 'south': 835}
+[eda] correlation matrix:
+                magnitude  depth_km  significance  station_count  felt_reports
+magnitude          1.000     0.103         0.965          0.310         0.056
+depth_km           0.103     1.000         0.078          0.077        -0.021
+significance       0.965     0.078         1.000          0.359         0.272
+station_count      0.310     0.077         0.359          1.000         0.092
+felt_reports       0.056    -0.021         0.272          0.092         1.000
+[eda] by source:
+                       events  mean_mag  median_mag  mean_depth
+source                                                        
+Global network (us)     1994      4.30        4.40       65.45
+Regional US networks     629      2.85        2.72       31.73
+[eda] by mag_type:
+           events  mean_mag
+mag_type                  
+mb          1544      4.48
+ml           793      2.83
+mww          132      5.37
+md           121      3.05
+mwr           27      4.27
+mb_lg          4      2.82
+mw             2      3.64
+[eda] hemisphere x depth_class:
+ depth_class  deep  intermediate  shallow
+hemisphere                              
+north          19           291     1478
+south          90           154      591
+[eda] weekly:
+                            count  mean  max
+event_time                                 
+2026-10-04 00:00:00+00:00    287  3.91  5.7
+2026-10-11 00:00:00+00:00    609  3.98  7.7
+2026-10-18 00:00:00+00:00    554  3.73  6.9
+2026-10-25 00:00:00+00:00    685  4.12  7.0
+2026-11-01 00:00:00+00:00    488  3.96  6.4
+[eda] saved 5 figures: ['fig1_magnitude_distribution.png', 'fig2_depth_vs_magnitude.png', 'fig3_daily_event_counts.png', 'fig4_top_regions.png', 'fig5_epicentre_map.png']
+[eda] b-value = 1.213, peak day = 2026-10-24 (158 events)
+
+======================================================================
+  STAGE 7  Pipeline verification
+======================================================================
+
+================ PIPELINE RECORD COUNTS ================
+                               stage  records                              note
+          1. Collected from USGS API     2625                                  
+               2. Published to Kafka     2625                       = collected
+              3. Consumed from Kafka     2625                       = published
+4a. Checked by Pandera (+ test rows)     2629 +4 deliberately invalid TEST rows
+                   4b. Valid records     2623                                  
+   4c. Invalid records (quarantined)        6                   2 real + 4 test
+                   5. After cleaning     2623              0 duplicates removed
+                 6. Stored in SQLite     2623                         = cleaned
+
+================ CONSISTENCY CHECKS ================
+  [PASS] published == collected
+  [PASS] consumed == published
+  [PASS] all test records detected as invalid
+  [PASS] valid + real invalid == consumed
+  [PASS] stored == cleaned
+  [PASS] DB ids == processed ids
+  [PASS] DB ids == raw ids - invalid ids
+  [PASS] no duplicate ids in DB
+  [PASS] no test records in DB
+  [PASS] last load inserted 0 rows & same checksum (idempotent)
+
+Explanation of differences:
+  * Kafka: 2625 published and 2625 consumed -> no message lost.
+  * Validation: 4 TEST records were added on purpose and all were rejected; 2 real records were rejected because they are not earthquakes (us6000u1j7, uw714132811).
+  * Cleaning removed 0 duplicate rows; stored rows equal cleaned rows.
+
+[verify] overall result: ALL CHECKS PASSED
+
+[main] stage durations:
+      11.4s  STAGE 1  API data collection (USGS)
+       0.5s  STAGE 2a Kafka producer
+       3.4s  STAGE 2b Kafka consumer
+       0.1s  STAGE 3  Pandera validation
+       0.1s  STAGE 4  Cleaning & transformation
+       0.1s  STAGE 5  SQLite load (executed twice = idempotency test)
+       0.8s  STAGE 6  Exploratory data analysis
+       0.0s  STAGE 7  Pipeline verification
+[main] finished in 17.6s
